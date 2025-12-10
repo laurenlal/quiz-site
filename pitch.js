@@ -26,18 +26,27 @@ const loadingMessages = [
 ];
 
 const pitchResults = [
-  "You sound like crap",
+  "You sound like crap.",
   "That's practically ear-rape.",
-  "I asked for singing not squealing.",
+  "I asked for singing, not squealing.",
   "Please stop. Just... please stop.",
-  "You might need a new hobby.",
+  "You might need a new hobby."
+];
+
+// NEW: random “stop singing” screen messages
+const stopMessages = [
+  "🚨 STOP SINGING. IMMEDIATELY. 🚨",
+  "🚨 VOCAL EMERGENCY. PLEASE DESIST. 🚨",
+  "🚨 THIS IS A CRY FOR HELP. STOP. 🚨",
+  "🚨 MIC HAS FILED A NO-CONTACT ORDER. 🚨",
+  "🚨 SYSTEM OVERLOAD: TOO MUCH CHAOS. 🚨"
 ];
 
 // Trigger analysis (same vibe as color page)
 function startAnalysis() {
   // 20% chance to interrupt
   const chance = Math.random();
-  if (chance < 0.2) {
+  if (chance < 0.4) {
     // Hide everything
     title.style.display = "none";
     instructions.style.display = "none";
@@ -47,6 +56,9 @@ function startAnalysis() {
     recordStatus.style.display = "none";
     loadingScreen.style.display = "none";
     resultScreen.style.display = "none";
+
+    // Pick a random stop message
+    const stopText = stopMessages[Math.floor(Math.random() * stopMessages.length)];
 
     // BREAK THE SCREEN
     document.body.innerHTML = `
@@ -62,7 +74,7 @@ function startAnalysis() {
         text-align: center;
         padding: 20px;
         ">
-        🚨 STOP SINGING. IMMEDIATELY. 🚨
+        ${stopText}
       </div>
     `;
 
@@ -85,7 +97,8 @@ function startAnalysis() {
 
   loadingScreen.style.display = "block";
 
-  let msgIndex = 0;
+  // Start from a RANDOM loading message
+  let msgIndex = Math.floor(Math.random() * loadingMessages.length);
   loadingScreen.textContent = loadingMessages[msgIndex];
 
   const interval = setInterval(() => {
@@ -97,6 +110,7 @@ function startAnalysis() {
     clearInterval(interval);
     loadingScreen.style.display = "none";
 
+    // Final result is already random ✨
     const result =
       pitchResults[Math.floor(Math.random() * pitchResults.length)];
 
@@ -149,7 +163,6 @@ recordBtn.addEventListener("click", async () => {
       // If you ever want to use the recording:
       // const blob = new Blob(chunks, { type: 'audio/webm' });
       // const audioURL = URL.createObjectURL(blob);
-      // console.log("Recorded audio URL:", audioURL);
 
       startAnalysis();
     };
