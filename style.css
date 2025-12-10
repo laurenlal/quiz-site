@@ -1,8 +1,256 @@
+/* ---------- Global reset-ish ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Default body (upload + pitch pages) ---------- */
 body {
   font-family: Arial, sans-serif;
   text-align: center;
   padding-top: 50px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #fdf2ff 0%, #e5edff 45%, #0f172a 100%);
+  color: #111827;
 }
+
+/* ---------- Home (intro) page override ---------- */
+/* Add class="home" to <body> only on your intro page */
+body.home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Wrapper for intro cards layout */
+.wrapper {
+  max-width: 900px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  padding: 32px 24px 28px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+/* Intro page title + subtitle */
+.title {
+  text-align: center;
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-bottom: 28px;
+}
+
+/* Card grid on intro page */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Individual quiz card */
+.card {
+  background: #f9fafb;
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.15), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+  border-color: #c7d2fe;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Card content */
+.card-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.emoji {
+  font-size: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 16px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Call-to-action buttons on intro cards */
+.cta-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #4f46e5, #ec4899);
+  color: white;
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.5);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.cta-btn span.arrow {
+  font-size: 1.1rem;
+  transform: translateY(1px);
+}
+
+.cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.6);
+  filter: brightness(1.05);
+}
+
+.cta-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 12px rgba(79, 70, 229, 0.4);
+  filter: brightness(0.97);
+}
+
+.cta-btn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 3px;
+}
+
+/* ---------- Shared quiz page heading / text ---------- */
+
+h1 {
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+p {
+  margin: 6px 0 16px;
+  font-size: 0.95rem;
+}
+
+/* Center the main content a bit nicer on quiz pages */
+#uploadTitle,
+#pitchTitle {
+  margin-top: 10px;
+}
+
+/* ---------- Inputs & buttons on quiz pages ---------- */
+
+input[type="file"] {
+  margin-top: 12px;
+  padding: 8px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 0.9rem;
+}
+
+input[type="file"]::file-selector-button {
+  padding: 6px 14px;
+  margin-right: 10px;
+  border-radius: 999px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+input[type="file"]::file-selector-button:hover {
+  filter: brightness(1.05);
+}
+
+/* Quiz page buttons (record, stop, etc.) */
+button:not(.cta-btn) {
+  padding: 10px 18px;
+  margin: 4px 6px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #4f46e5;
+  color: white;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+button:not(.cta-btn):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.5);
+  filter: brightness(1.05);
+}
+
+button:not(.cta-btn):active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+  filter: brightness(0.97);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Record status text */
+#recordStatus {
+  font-size: 0.9rem;
+  color: #f97316;
+}
+
+/* ---------- Loading + Result (shared) ---------- */
 
 #loadingScreen,
 #resultScreen {

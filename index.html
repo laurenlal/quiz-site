@@ -1,18 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fun Quiz</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun Quiz Hub</title>
+
+  <!-- Cute Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <h1>Find Your Color Palette ✨</h1>
-  <a href="upload.html">
-    <button>Start</button>
-  </a>
-  <h1>What Voice Part should be? 🎶</h1>
-  <a href="pitch.html">
-    <button>Start</button>
-  </a>
+<body class="home">
+  <main class="wrapper">
+    <h1 class="title">Fun Quiz Hub</h1>
+    <p class="subtitle">Choose from the following quizzes below to learn more!</p>
+
+    <section class="cards">
+      <!-- Color Palette Card -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <div class="emoji">🎨</div>
+            <h2 class="card-title">Find Your Color Palette</h2>
+          </div>
+          <p class="card-text">
+            Upload a photo and we'll analyze it to suggest a color palette that matches your style.
+          </p>
+        </div>
+        <div class="card-footer">
+          <a href="upload.html">
+            <button class="cta-btn">
+              Start Palette Quiz
+              <span class="arrow">➜</span>
+            </button>
+          </a>
+        </div>
+      </article>
+
+      <!-- Pitch / Voice Part Card -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <div class="emoji">🎶</div>
+            <h2 class="card-title">What Voice Part Are You?</h2>
+          </div>
+          <p class="card-text">
+            Upload or record your singing. We'll analyze which pitch range you belong to. 
+          </p>
+        </div>
+        <div class="card-footer">
+          <a href="pitch.html">
+            <button class="cta-btn">
+              Start Pitch Quiz
+              <span class="arrow">➜</span>
+            </button>
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
 </body>
 </html>
