@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pitch Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1 id="pitchTitle">Pitch Quiz 🎤</h1>
+  <p id="pitchInstructions">
+    Upload a clip of you singing or record yourself, and we'll (fake) analyze your pitch.
+  </p>
+
+  <!-- Upload audio -->
+  <div id="uploadSection">
+    <input type="file" accept="audio/*" id="audioInput">
+  </div>
+
+  <p>— OR —</p>
+
+  <!-- Record audio -->
+  <div id="recordSection">
+    <button id="recordBtn">Start Recording</button>
+    <button id="stopBtn" disabled>Stop Recording</button>
+    <p id="recordStatus"></p>
+  </div>
+
+  <!-- Loading + Result -->
+  <div id="loadingScreen"></div>
+  <div id="resultScreen"></div>
+
+  <script src="pitch.js"></script>
+</body>
+</html>
